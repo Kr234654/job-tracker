@@ -1,0 +1,39 @@
+*{box-sizing:border-box}
+body{margin:0;background:#0b1424;color:#e6edf7;font:14px/1.5 system-ui,sans-serif;color-scheme:dark}
+.app{display:grid;grid-template-columns:200px 1fr;min-height:100vh}
+aside{background:#08101d;padding:20px;display:flex;flex-direction:column;gap:12px}
+h1{font-size:20px;color:#2dd4bf;margin:0 0 12px} h2,h3{margin:0 0 12px}
+a{color:inherit;text-decoration:none}
+main{padding:24px;display:grid;gap:16px;align-content:start;min-width:0}
+header,.row,form{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+input,select,button{font:inherit;color:inherit;background:#0b1424;border:1px solid #2a3d5c;border-radius:8px;padding:8px 12px}
+button{background:#0f766e;cursor:pointer} .link{background:none;border:0;color:#8aa0bf;text-align:left}
+.card{background:#111d33;border:1px solid #1f3050;border-radius:14px;padding:16px;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{border-top:3px solid;display:grid} .stat strong{font-size:30px}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.donut{width:120px;aspect-ratio:1;border-radius:50%;mask:radial-gradient(transparent 52%,#000 53%)}
+ul{list-style:none;padding:0;margin:0;flex:1;text-transform:capitalize} li i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+.bar{display:grid;grid-template-columns:70px 1fr 24px;gap:8px;margin:14px 0} .bar i{display:block;height:100%;border-radius:4px}
+form{justify-content:start;margin-bottom:12px}
+.scroll{overflow-x:auto} table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
+td,th{padding:10px 8px;border-bottom:1px solid #1f3050}
+em{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#1d4ed8;font-style:normal;margin-right:8px}
+[role=alert]{color:#f87171}
+@media(max-width:760px){.app{display:block}aside{flex-direction:row;align-items:center;flex-wrap:wrap}h1{margin:0}main{padding:12px}.stats{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}}
+
+.auth{min-height:100vh;display:grid;grid-template-columns:1.2fr 1fr}
+.hero{background:linear-gradient(135deg,#0f2a5f,#0b1424 70%);display:grid;align-content:center;gap:24px;padding:6vw;animation:in .8s both}
+.hero h2{font-size:clamp(24px,3vw,40px);line-height:1.2;margin:0} .hero svg{width:100%;max-width:520px}
+.chips{display:flex;gap:12px;flex-wrap:wrap} .chips span{padding:8px 18px;border-radius:99px;background:#ffffff14;border:1px solid #ffffff30;animation:float 4s ease-in-out infinite}
+.chips span:nth-child(2){animation-delay:-1.3s} .chips span:nth-child(3){animation-delay:-2.6s}
+.login{display:grid;align-content:center;justify-content:stretch;gap:14px;width:min(360px,100%);margin:auto;padding:24px;animation:in .8s .2s both}
+.login h1{font-size:30px;margin:0} .login p{margin:0;color:#8aa0bf} .login [role=alert]{color:#f87171}
+.login input,.login button{padding:12px;transition:translate .2s,box-shadow .2s}
+.login input:focus,.login button:not(.link):hover{translate:0 -2px;box-shadow:0 8px 20px #2dd4bf44}
+.login .link{text-align:center}
+.graph{stroke-dasharray:600;animation:draw 2.5s ease-out both} .win{animation:blink 3s ease-in-out infinite} .win:nth-child(even){animation-delay:-1.5s}
+@keyframes in{from{opacity:0;translate:0 30px}} @keyframes float{50%{translate:0 -10px}}
+@keyframes draw{from{stroke-dashoffset:600}} @keyframes blink{50%{opacity:.35}}
+@media(max-width:760px){.auth{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.auth *,.hero{animation:none!important}}
